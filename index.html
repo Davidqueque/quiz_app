@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizMaster Pro - Interactive Quiz Platform</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+      <header class="header">
+        <h1 class="logo">🧠 QuizMaster Pro</h1>
+        <p class="tagline">
+          Challenge Your Knowledge • Compete with Others • Learn Something New
+        </p>
+      </header>
+
+      <div class="main-card">
+        <div id="welcomeScreen" class="welcome-screen">
+          <h2 class="welcome-title">Ready to Test Your Knowledge?</h2>
+          <p class="welcome-description">
+            Choose your favorite category and difficulty level. Answer 10
+            questions as quickly and accurately as possible to maximize your
+            score!
+          </p>
+
+          <div class="category-selection">
+            <h3 class="difficulty-title">🎯 Select Category</h3>
+            <div class="category-grid" id="categoryGrid">
+              <button class="category-btn" data-category="9">
+                General Knowledge
+              </button>
+              <button class="category-btn" data-category="21">Sports</button>
+              <button class="category-btn" data-category="22">Geography</button>
+              <button class="category-btn" data-category="23">History</button>
+              <button class="category-btn" data-category="11">Movies</button>
+              <button class="category-btn" data-category="12">Music</button>
+            </div>
+          </div>
+
+          <div class="difficulty-selector">
+            <h3 class="difficulty-title">⚡ Choose Difficulty</h3>
+            <div class="difficulty-grid" id="difficultyGrid">
+              <button class="difficulty-btn" data-difficulty="easy">
+                🟢 Easy
+              </button>
+              <button class="difficulty-btn" data-difficulty="medium">
+                🟡 Medium
+              </button>
+              <button class="difficulty-btn" data-difficulty="hard">
+                🔴 Hard
+              </button>
+            </div>
+          </div>
+
+          <div id="startLoading" class="loading" style="display: none">
+            Loading questions...
+          </div>
+
+          <div id="startError" class="error" style="display: none"></div>
+
+          <button id="startQuiz" class="start-btn" disabled>
+            🚀 Start Quiz
+          </button>
+        </div>
+
+        <div id="quizScreen" class="quiz-screen">
+          <div class="quiz-header">
+            <div class="quiz-progress">
+              <span id="questionCounter">1/10</span>
+              <div class="progress-bar">
+                <div
+                  id="progressFill"
+                  class="progress-fill"
+                  style="width: 10%"
+                ></div>
+              </div>
+            </div>
+            <div class="timer" id="timer">30</div>
+            <div class="score" id="currentScore">Score: 0</div>
+          </div>
+
+          <div class="question-card">
+            <div class="question-number" id="questionNumber">
+              Question 1 of 10
+            </div>
+            <div class="question-text" id="questionText"></div>
+            <div class="answers-grid" id="answersGrid"></div>
+          </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="results-screen">
+          <h2 class="results-title">🎉 Quiz Complete!</h2>
+          <div class="final-score" id="finalScore">0</div>
+
+          <div class="score-details">
+            <div class="score-item">
+              <div class="score-item-label">Correct Answers</div>
+              <div class="score-item-value" id="correctCount">0</div>
+            </div>
+            <div class="score-item">
+              <div class="score-item-label">Accuracy</div>
+              <div class="score-item-value" id="accuracy">0%</div>
+            </div>
+            <div class="score-item">
+              <div class="score-item-label">Time Bonus</div>
+              <div class="score-item-value" id="timeBonus">0</div>
+            </div>
+          </div>
+
+          <div id="performanceMessage" class="welcome-description"></div>
+
+          <div class="action-buttons">
+            <button id="playAgain" class="btn btn-primary">
+              🔄 Play Again
+            </button>
+            <button id="newCategory" class="btn btn-secondary">
+              🎯 New Category
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>
